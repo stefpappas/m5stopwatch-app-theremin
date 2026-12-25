@@ -1,0 +1,59 @@
+# m5stopwatch-app-theremin — M5Stack StopWatch app
+
+Gesture theremin for the M5Stack StopWatch (C152): pitch from tilting the watch (IMU, selectable axis), volume from the other axis, selectable scales, glide, neutral-pose calibration and a continuous tone synthesised through the codec. Optionally uses the Unit Mini ToF-90 as an extra hand-distance modulator / switch.
+
+**Device:** M5Stack StopWatch C152 (ESP32-S3R8, 16 MB flash, 8 MB PSRAM, 466x466 AMOLED, BMI270 IMU, CST820 touch, ES8311 codec + mic, Wi-Fi/BLE).
+**Framework:** [M5Stack M5StopWatch-UserDemo](https://github.com/m5stack/M5StopWatch-UserDemo) V1.0 (MCUI / mooncake-ui), ESP-IDF v5.5.x.
+
+## Hardware
+
+Uses the BMI270 IMU, the on-board speaker/codec (continuous PCM stream) and optionally the Unit Mini ToF-90 on the Grove port.
+
+## What is in this repo
+
+```
+├── app/app_theremin/             → copy to `main/apps/app_theremin/` of StopWatch-UserDemo
+├── common/                → copy contents to `main/apps/common/` (needed by this app)
+├── required-hal/          → HAL additions this app needs (copy over `main/hal/` if your project is unmodified upstream)
+├── assets/images/         → copy the icon to `main/assets/images/`
+├── LICENSE
+└── README.md
+```
+
+## Install into StopWatch-UserDemo
+
+1. Copy `app/app_theremin` into `main/apps/app_theremin`.
+2. Copy any `common/` items into `main/apps/common/`.
+3. Copy any `assets/images/*.pam` into `main/assets/images/`.
+4. Add the icon name to the `images` list in `tools/asset_baker/assets.cmake` (e.g. `icon_theremin`).
+5. In `main/apps/apps.h` add: `#include "app_theremin/app_theremin.h"`.
+
+6. **HAL**: copy `required-hal/*` into `main/hal/` (these are the upstream files plus this app's additions: hal.h, hal_audio.cpp, hal_pmic.cpp). If you have your own changes there, merge only the added functions.
+6. In `main/main.cpp` add: `GetMooncake().installApp(std::make_unique<AppTheremin>());`
+7. Build and flash (ESP-IDF v5.5.x):
+
+```bash
+idf.py -DIDF_TARGET=esp32s3 build
+esptool.py --chip esp32s3 -p <PORT> -b 921600 write-flash 0x20000 build/StopWatch-UserDemo.bin
+```
+
+## Ready-to-flash firmware
+
+`firmware/StopWatch-UserDemo-full-20261225.bin` is a complete app image of the custom firmware
+(includes this app plus all the other custom StopWatch apps, BLE MIDI etc.). Flash the app
+partition at `0x20000` — bootloader, partition table and NVS of the watch stay untouched:
+
+```bash
+esptool.py --chip esp32s3 -p <PORT> -b 921600 write-flash 0x20000 firmware/StopWatch-UserDemo-full-20261225.bin
+```
+
+`firmware/*.sha256` holds its checksum. After flashing open the launcher and pick the app.
+
+## Notes
+
+- Only one Grove unit can be powered at a time (Grove power is switched per app).
+- Touch gestures: swipe left/right or A/B for pages, swipe up/down to scroll; hold A+B to exit (as in the other apps of the firmware).
+
+## License
+
+MIT — see [LICENSE](LICENSE) (Copyright (c) 2026 M5Stack Technology CO LTD).
