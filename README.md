@@ -14,6 +14,10 @@ Gesture theremin for the M5Stack StopWatch (C152): pitch from tilting the watch 
 
 Uses the BMI270 IMU, the on-board speaker/codec (continuous PCM stream) and optionally the Unit Mini ToF-90 on the Grove port.
 
+## Screenshots
+
+<img src="screenshots/theremin.png" width="230" alt="Theremin: A4 440 Hz, major pentatonic">
+
 ## What is in this repo
 
 ```
