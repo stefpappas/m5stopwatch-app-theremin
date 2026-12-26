@@ -1,8 +1,8 @@
 # m5stopwatch-app-theremin — M5Stack StopWatch app
 
-**Website:** https://m5stopwatch-apps.web.app/apps/theremin · **GitHub Pages mirror:** https://stefpappas.github.io/m5stopwatch-apps-site/apps/theremin.html
+**Website:** [m5stopwatch-apps.web.app/apps/theremin](https://m5stopwatch-apps.web.app/apps/theremin) · **GitHub Pages mirror:** [stefpappas.github.io/…/apps/theremin.html](https://stefpappas.github.io/m5stopwatch-apps-site/apps/theremin.html)
 
-See all seven apps, screenshots and articles: https://m5stopwatch-apps.web.app — source of the site: https://github.com/stefpappas/m5stopwatch-apps-site
+See all seven apps, screenshots and articles: [m5stopwatch-apps.web.app](https://m5stopwatch-apps.web.app) — source of the site: [m5stopwatch-apps-site](https://github.com/stefpappas/m5stopwatch-apps-site)
 
 
 Gesture theremin for the M5Stack StopWatch (C152): pitch from tilting the watch (IMU, selectable axis), volume from the other axis, selectable scales, glide, neutral-pose calibration and a continuous tone synthesised through the codec. Optionally uses the Unit Mini ToF-90 as an extra hand-distance modulator / switch.
